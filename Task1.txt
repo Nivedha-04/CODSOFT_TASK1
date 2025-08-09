@@ -1,0 +1,48 @@
+import java.util.*;
+public class NumberGuessingGame {
+    public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		Random random=new Random();
+		int Maximum_Attempts=10;
+		int Rounds=0;
+		int Game_score=0;
+		String Play_Again;
+		System.out.println("WELCOME TO THE NUMBER GUESSING GAME");
+		System.out.println("Number of attempts left to play the game:"+Maximum_Attempts);
+		do {
+			int Target_value=random.nextInt(100)+1;
+			int Attempts=0;
+			boolean Guessed_Correctly=false;
+			System.out.println("Game begins!! -> Round:"+Rounds);
+		    while(Attempts<Maximum_Attempts) {
+		    	System.out.println("Enter your guess:");
+		    	int Guess=sc.nextInt();
+		    	Attempts++;
+		    	if(Guess==Target_value) {
+		    		System.out.println("Correct!!!");
+		    		
+		    		Guessed_Correctly=true;
+		    		Game_score++;
+		    		break;
+		    	}else if(Guess>Target_value) {
+		    		System.out.println("Too high than the targeted value");
+		    	}else {
+		    		System.out.println("Too low than the targeted value");
+		    	}
+		    }
+		    if(!Guessed_Correctly) {
+		    	System.out.println("You used all "+Attempts+" attempts.The targeted value is "+Target_value);
+		    }
+		    Rounds++;
+		    System.out.println("Do you want to play another round? Enter (yes/no)");
+		    Play_Again=sc.next().toLowerCase();
+		}while( Play_Again.equals("yes"));
+		
+		System.out.println("GAME OVER");
+		System.out.println("Rounds played:"+Rounds);
+		System.out.println("Your score:"+Game_score);
+			
+		sc.close();
+		
+	}
+}
